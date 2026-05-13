@@ -21,8 +21,10 @@ def main() -> None:
     p.add_argument("--out", required=True, type=Path, help="Output video path")
     p.add_argument("--method", choices=sorted(METHODS), default="replace-synced",
                    help="Dubbing strategy")
-    p.add_argument("--tts", choices=["edge", "gtts"], default="edge",
-                   help="TTS engine")
+    p.add_argument("--tts", choices=["edge", "gtts", "xtts"], default="edge",
+                   help="TTS engine (xtts = Coqui XTTS-v2 voice cloning)")
+    p.add_argument("--speaker-ref", type=Path, default=None,
+                   help="Speaker reference WAV for --tts xtts (6-30s clean speech)")
     p.add_argument("--whisper", default="small",
                    help="Whisper model: tiny|base|small|medium|large")
     p.add_argument("--source-lang", default=None,
@@ -40,6 +42,7 @@ def main() -> None:
         whisper_model=args.whisper,
         source_lang=args.source_lang,
         cache=not args.no_cache,
+        speaker_ref=args.speaker_ref,
     )
     print(f"[dub] wrote {args.out}")
 

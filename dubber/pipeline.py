@@ -20,6 +20,7 @@ def run(
     source_lang: Optional[str] = None,
     workdir: Optional[Path] = None,
     cache: bool = True,
+    speaker_ref: Optional[Path] = None,
 ) -> Path:
     """End-to-end dubbing.
 
@@ -61,7 +62,10 @@ def run(
     fn = methods.METHODS[method]
 
     def _synth(text: str, lang: str, out: Path) -> None:
-        tts.synth(text, lang, out, engine=tts_engine)
+        tts.synth(text, lang, out, engine=tts_engine, speaker_wav=speaker_ref)
+
+    # XTTS outputs WAV; gTTS/Edge produce MP3.
+    tts_ext = ".wav" if tts_engine == "xtts" else ".mp3"
 
     dub_inputs = methods.DubInputs(
         video=video,
@@ -70,7 +74,7 @@ def run(
         target_lang=target_lang,
         workdir=workdir,
         tts_synth=_synth,
-        tts_ext=".mp3",
+        tts_ext=tts_ext,
     )
     out_video.parent.mkdir(parents=True, exist_ok=True)
     return fn(dub_inputs, out_video)

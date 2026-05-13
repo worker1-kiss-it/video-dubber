@@ -4,3 +4,10 @@ deep-translator>=1.11.4
 edge-tts>=6.1.0
 gTTS>=2.5.0
 pydub>=0.25.1
+
+# Optional: cross-lingual voice cloning via Coqui XTTS-v2 (--tts xtts).
+# Adds ~3GB of dependencies and a 1.9GB model download. Pin click to keep
+# gTTS happy. License: CPML (non-commercial) for the XTTS-v2 model itself.
+coqui-tts>=0.27.0
+torchcodec>=0.5
+click<8.2
